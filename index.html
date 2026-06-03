@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuyên Truyền ATGT - Công An Xã Liên Bão</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --police-blue: #0A3D62;
+            --police-blue-light: #155b8a;
+            --police-gold: #F6B93B;
+            --light-bg: #f1f2f6;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif; 
+            background-color: var(--light-bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- PHẦN HEADER TRANG CHỦ --- */
+        .header {
+            background: linear-gradient(135deg, var(--police-blue) 0%, var(--police-blue-light) 100%);
+            color: white;
+            width: 100%;
+            padding: 35px 0;
+            border-bottom: 6px solid var(--police-gold);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: center;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            max-width: 1200px;
+            width: 90%;
+        }
+
+        .logo {
+            width: 110px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+        }
+
+        .title-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-family: 'Roboto Slab', serif; 
+            font-size: 42px; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--police-gold);
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8), 0 0 20px rgba(246, 185, 59, 0.3);
+        }
+
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 20px; 
+            color: #ffffff;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* --- NÚT BẮT ĐẦU XEM --- */
+        .start-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-start {
+            font-family: inherit; 
+            background: linear-gradient(to bottom, #fad390, var(--police-gold));
+            color: var(--police-blue);
+            font-size: 24px;
+            font-weight: 900;
+            padding: 20px 50px;
+            border: 3px solid #fff;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(246, 185, 59, 0.5);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-start:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 12px 30px rgba(246, 185, 59, 0.7);
+        }
+
+        /* --- CHẾ ĐỘ XEM VIDEO (MODAL) --- */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-wrapper {
+            width: 95%;
+            max-width: 1000px;
+            max-height: 70vh; 
+            background: #000;
+            border: 4px solid var(--police-blue);
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(10, 61, 98, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        video {
+            width: 100%;
+            max-height: 70vh; 
+            display: block;
+            outline: none;
+        }
+
+        /* Bảng điều khiển Modal */
+        .modal-controls {
+            width: 95%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            color: white;
+            background: rgba(10, 61, 98, 0.8);
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .now-playing {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--police-gold);
+            text-transform: uppercase;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px; 
+        }
+
+        .btn-nav, .btn-close {
+            font-family: inherit;
+            border: none;
+            padding: 8px 15px; 
+            font-size: 14px;   
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-nav {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-nav:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-close {
+            background-color: #e55039;
+            color: white;
+            margin-left: 10px;
+            border-left: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-close:hover {
+            background-color: #eb2f06;
+        }
+        
+        /* Cân chỉnh trên điện thoại */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; text-align: center; gap: 10px; }
+            .header h1 { font-size: 28px; }
+            .header p { font-size: 14px; }
+            .modal-controls { flex-direction: column; gap: 10px; padding: 10px; }
+            .nav-buttons { flex-wrap: wrap; justify-content: center; }
+            .btn-nav, .btn-close { font-size: 12px; padding: 8px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-content">
+            <img src="./logo.png" alt="Logo Công An" class="logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/e/eb/B%E1%BB%99_C%C3%B4ng_an_Vi%E1%BB%87t_Nam.png'">
+            
+            <div class="title-container">
+                <h1>Công An Xã Liên Bão</h1>
+                <p>Hệ Thống Video Tuyên Truyền An Toàn Giao Thông</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="start-container">
+        <button class="btn-start" onclick="startPropagandaMode()">▶ Bắt Đầu Xem Tuyên Truyền</button>
+    </div>
+
+    <div class="video-modal" id="videoModal">
+        <div class="video-wrapper">
+            <video id="propagandaVideo" controls playsinline></video>
+        </div>
+        
+        <div class="modal-controls">
+            <div class="now-playing" id="nowPlayingText">Đang phát: Video 1</div>
+            
+            <div class="nav-buttons">
+                <button class="btn-nav" onclick="prevVideo()">⏮ Bài Trước</button>
+                <button class="btn-nav" onclick="nextVideo()">Bài Tiếp ⏭</button>
+                <button class="btn-close" onclick="closePropagandaMode()">✖ Thoát</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // BẠN HÃY DÁN 6 ĐƯỜNG LINK .MP4 TỪ INTERNET ARCHIVE VÀO ĐÂY NHÉ
+        const videoPlaylist = [
+            "https://ia600709.us.archive.org/29/items/tuyentruyenmoto-1/Moto1.mp4", 
+            "https://ia601908.us.archive.org/24/items/tuyentruyenmoto-2/Moto2.mp4", 
+            "https://ia902806.us.archive.org/4/items/tuyentruyenmoto-3/Moto3.mp4", 
+            "https://ia601502.us.archive.org/16/items/tuyentruyenoto-1/Oto1.mp4", 
+            "https://ia600606.us.archive.org/31/items/tuyentruyenoto-2/Oto2.mp4", 
+            "https://ia903203.us.archive.org/4/items/tuyentruyenoto-3/Oto3.mp4"  
+        ];
+        
+        let currentVideoIndex = 0;
+        const videoPlayer = document.getElementById("propagandaVideo");
+        const videoModal = document.getElementById("videoModal");
+        const nowPlayingText = document.getElementById("nowPlayingText");
+
+        function startPropagandaMode() {
+            videoModal.style.display = "flex";
+            currentVideoIndex = 0;
+            playVideo(currentVideoIndex);
+        }
+
+        function closePropagandaMode() {
+            videoModal.style.display = "none";
+            videoPlayer.pause();
+            videoPlayer.currentTime = 0;
+            /* Thoát chế độ toàn màn hình nếu người dùng đang bật */
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            }
+        }
+
+        function playVideo(index) {
+            videoPlayer.src = videoPlaylist[index];
+            nowPlayingText.innerText = "Đang phát: Video " + (index + 1) + " / " + videoPlaylist.length;
+            videoPlayer.play();
+        }
+
+        function nextVideo() {
+            currentVideoIndex = (currentVideoIndex + 1) % videoPlaylist.length;
+            playVideo(currentVideoIndex);
+        }
+
+        function prevVideo() {
+            currentVideoIndex = (currentVideoIndex - 1 + videoPlaylist.length) % videoPlaylist.length;
+            playVideo(currentVideoIndex);
+        }
+
+        // Tự động nhảy bài khi video kết thúc
+        videoPlayer.addEventListener("ended", nextVideo);
+    </script>
+
+</body>
+</html>
