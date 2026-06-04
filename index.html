@@ -134,6 +134,7 @@
             align-items: center;
         }
 
+        /* Đã giới hạn chiều cao video để không đè controls */
         video {
             width: 100%;
             max-height: 70vh; 
@@ -215,7 +216,7 @@
 
     <div class="header">
         <div class="header-content">
-            <img src="./logo.png" alt="Logo Công An" class="logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/e/eb/B%E1%BB%99_C%C3%B4ng_an_Vi%E1%BB%87t_Nam.png'">
+            <img src="./logo.png" alt="Logo Công An" class="logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/vi/thumb/a/a2/Huy_hi%E1%BB%87u_C%C3%B4ng_an_Nh%C3%A2n_d%C3%A2n_Vi%E1%BB%87t_Nam.svg/1200px-Huy_hi%E1%BB%87u_C%C3%B4ng_an_Nh%C3%A2n_d%C3%A2n_Vi%E1%BB%87t_Nam.svg.png'">
             
             <div class="title-container">
                 <h1>Công An Xã Liên Bão</h1>
@@ -230,7 +231,7 @@
 
     <div class="video-modal" id="videoModal">
         <div class="video-wrapper">
-            <video id="propagandaVideo" controls playsinline></video>
+            <video id="propagandaVideo" controls playsinline preload="auto"></video>
         </div>
         
         <div class="modal-controls">
@@ -249,7 +250,7 @@
         const videoPlaylist = [
             "https://ia600709.us.archive.org/29/items/tuyentruyenmoto-1/Moto1.mp4", 
             "https://ia601908.us.archive.org/24/items/tuyentruyenmoto-2/Moto2.mp4", 
-            "https://ia902806.us.archive.org/4/items/tuyentruyenmoto-3/Moto3.mp4", 
+            "https://ia802806.us.archive.org/4/items/tuyentruyenmoto-3/Moto3.mp4", 
             "https://ia601502.us.archive.org/16/items/tuyentruyenoto-1/Oto1.mp4", 
             "https://ia600606.us.archive.org/31/items/tuyentruyenoto-2/Oto2.mp4", 
             "https://ia903203.us.archive.org/4/items/tuyentruyenoto-3/Oto3.mp4"  
@@ -259,6 +260,11 @@
         const videoPlayer = document.getElementById("propagandaVideo");
         const videoModal = document.getElementById("videoModal");
         const nowPlayingText = document.getElementById("nowPlayingText");
+
+        // Gọi sẵn hàm tải mồi video đầu tiên ngay khi trang vừa load xong
+        window.onload = function() {
+            videoPlayer.src = videoPlaylist[0];
+        };
 
         function startPropagandaMode() {
             videoModal.style.display = "flex";
